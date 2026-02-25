@@ -1,0 +1,314 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Global Reset ---- */
+* {
+  -webkit-app-region: no-drag;
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  color: #b0bec5;
+  background: #0a0a0f;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ---- HUD Shell Background ---- */
+.hud-shell {
+  min-height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+  background-color: #0a0a0f;
+  background-image:
+    radial-gradient(ellipse at center, rgba(0, 229, 255, 0.06) 0%, transparent 60%),
+    linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 50px 50px, 50px 50px;
+}
+
+/* ---- Widget Panel ---- */
+.widget-panel {
+  position: relative;
+  backdrop-filter: blur(12px);
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgba(0, 15, 30, 0.65);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  box-shadow:
+    0 0 8px rgba(0, 229, 255, 0.1),
+    inset 0 0 20px rgba(0, 229, 255, 0.02);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.widget-panel:hover {
+  border-color: rgba(0, 229, 255, 0.3);
+  box-shadow:
+    0 0 15px rgba(0, 229, 255, 0.15),
+    inset 0 0 30px rgba(0, 229, 255, 0.03);
+}
+
+/* ---- Widget Title Bar ---- */
+.widget-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  background: rgba(0, 229, 255, 0.05);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+  color: rgba(0, 229, 255, 0.7);
+  cursor: grab;
+  -webkit-app-region: no-drag;
+}
+.widget-titlebar:active {
+  cursor: grabbing;
+}
+
+/* ---- Neon Text ---- */
+.neon-text {
+  color: #00e5ff;
+  text-shadow: 0 0 7px rgba(0, 229, 255, 0.6), 0 0 15px rgba(0, 229, 255, 0.3);
+}
+.neon-text-amber {
+  color: #ff9100;
+  text-shadow: 0 0 7px rgba(255, 145, 0, 0.6), 0 0 15px rgba(255, 145, 0, 0.3);
+}
+
+/* ---- Glow Button ---- */
+.glow-btn {
+  padding: 8px 16px;
+  border-radius: 2px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.2s ease;
+  background: rgba(0, 229, 255, 0.1);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  color: #00e5ff;
+  cursor: pointer;
+}
+.glow-btn:hover {
+  background: rgba(0, 229, 255, 0.2);
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+}
+.glow-btn:active {
+  transform: scale(0.97);
+}
+.glow-btn-amber {
+  background: rgba(255, 145, 0, 0.1);
+  border: 1px solid rgba(255, 145, 0, 0.3);
+  color: #ff9100;
+}
+.glow-btn-amber:hover {
+  background: rgba(255, 145, 0, 0.2);
+  box-shadow: 0 0 15px rgba(255, 145, 0, 0.3);
+}
+
+/* ---- Chat Message Bubbles ---- */
+.msg-user {
+  border-radius: 2px;
+  padding: 10px 14px;
+  background: rgba(255, 145, 0, 0.08);
+  border: 1px solid rgba(255, 145, 0, 0.15);
+  border-left: 2px solid rgba(255, 145, 0, 0.5);
+}
+.msg-assistant {
+  border-radius: 2px;
+  padding: 10px 14px;
+  background: rgba(0, 229, 255, 0.04);
+  border: 1px solid rgba(0, 229, 255, 0.1);
+  border-left: 2px solid rgba(0, 229, 255, 0.4);
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.2);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.4);
+}
+
+/* ---- Scan Lines (subtle) ---- */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ---- Corner Decorations ---- */
+.corner-decor {
+  position: relative;
+}
+.corner-decor::before,
+.corner-decor::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: rgba(0, 229, 255, 0.3);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+}
+.corner-decor::before {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+.corner-decor::after {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+/* ---- Input Styles ---- */
+.hud-input {
+  background: rgba(0, 15, 30, 0.5);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  color: #eceff1;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.hud-input:focus {
+  border-color: rgba(0, 229, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.1);
+}
+.hud-input::placeholder {
+  color: rgba(176, 190, 197, 0.4);
+}
+
+/* ---- Title Bar Drag Area ---- */
+.title-bar-drag {
+  -webkit-app-region: drag;
+}
+.title-bar-drag button,
+.title-bar-drag input {
+  -webkit-app-region: no-drag;
+}
+
+/* ---- React Grid Layout overrides ---- */
+.react-grid-layout {
+  position: relative;
+}
+.react-grid-item {
+  transition: none !important;
+}
+.react-grid-item.react-grid-placeholder {
+  background: rgba(0, 229, 255, 0.1) !important;
+  border: 1px dashed rgba(0, 229, 255, 0.3) !important;
+  border-radius: 2px;
+  opacity: 0.5;
+}
+.react-grid-item > .react-resizable-handle {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.react-grid-item:hover > .react-resizable-handle {
+  opacity: 1;
+}
+.react-grid-item > .react-resizable-handle::after {
+  border-color: rgba(0, 229, 255, 0.5) !important;
+}
+
+/* ---- Markdown content styling ---- */
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3 {
+  color: #00e5ff;
+  font-family: 'Orbitron', sans-serif;
+  margin: 12px 0 8px 0;
+}
+.markdown-content p {
+  margin: 6px 0;
+  line-height: 1.6;
+}
+.markdown-content code {
+  background: rgba(0, 229, 255, 0.08);
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  color: #00e5ff;
+}
+.markdown-content pre {
+  background: rgba(0, 10, 20, 0.8);
+  border: 1px solid rgba(0, 229, 255, 0.1);
+  border-radius: 2px;
+  padding: 12px;
+  overflow-x: auto;
+  margin: 8px 0;
+}
+.markdown-content pre code {
+  background: transparent;
+  padding: 0;
+}
+.markdown-content a {
+  color: #00e5ff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.markdown-content ul,
+.markdown-content ol {
+  padding-left: 20px;
+  margin: 6px 0;
+}
+.markdown-content blockquote {
+  border-left: 2px solid rgba(0, 229, 255, 0.3);
+  padding-left: 12px;
+  margin: 8px 0;
+  color: #546e7a;
+}
+
+/* ---- Animations ---- */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes typing-dots {
+  0%, 20% { opacity: 0; }
+  50% { opacity: 1; }
+  80%, 100% { opacity: 0; }
+}
+.typing-dot {
+  animation: typing-dots 1.4s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
